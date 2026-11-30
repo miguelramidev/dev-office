@@ -1,8 +1,7 @@
 ---
 name: retro
-description: Retrospectiva de una tarea o sesión de la oficina dev-office - mira lo que pasó (los reportes, los rechazos de QA, las vueltas del developer, los comandos lentos o colgados, los tokens) y propone mejoras al entorno del proyecto, de la más grave a la menos - un chequeo automático, una regla para QA, un atajo para encontrar archivos, un comando más rápido, información que faltó o instrucciones que sobran. Se usa cuando el CEO la pide, al cerrar una tarea que costó más de lo esperado.
+description: Retrospectiva de una tarea o sesión de la oficina dev-office (solo cuando el CEO la pide o acepta la que le ofrece el PM) - mira lo que pasó (los reportes, los rechazos de QA, las vueltas del developer, los comandos lentos o colgados, los tokens) y propone mejoras al entorno del proyecto, de la más grave a la menos - un chequeo automático, una regla para QA, un atajo para encontrar archivos, un comando más rápido, información que faltó o instrucciones que sobran. Se usa cuando el CEO la pide, al cerrar una tarea que costó más de lo esperado.
 argument-hint: "[tarea o ticket, opcional; por defecto, la sesión actual]"
-disable-model-invocation: true
 ---
 
 Vas a revisar cómo fue el trabajo para que la próxima tarea salga mejor. No se mejora el código de la tarea: se mejora **el entorno** donde trabajan los agentes (las reglas, los chequeos, los comandos, la información que tienen a mano). Hablale al CEO en su idioma (si escribe en español, con voseo).

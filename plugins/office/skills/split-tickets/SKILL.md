@@ -1,8 +1,7 @@
 ---
 name: split-tickets
-description: Parte una épica, un plan o lo hablado con el CEO en tickets chicos y verticales (cada uno hace andar algo completo, de punta a punta, y se puede probar solo), cada uno con los tickets que lo bloquean. Los propone, los ajusta con el CEO y, con su sí, los crea en Jira (preguntando a quién se asigna cada uno) con los enlaces "bloquea". Los que no tienen bloqueos se pueden trabajar a la vez. Usar cuando el CEO pide partir una épica o un plan en tickets.
+description: Parte una épica, un plan o lo hablado con el CEO en tickets (solo cuando el CEO lo pide) chicos y verticales (cada uno hace andar algo completo, de punta a punta, y se puede probar solo), cada uno con los tickets que lo bloquean. Los propone, los ajusta con el CEO y, con su sí, los crea en Jira (preguntando a quién se asigna cada uno) con los enlaces "bloquea". Los que no tienen bloqueos se pueden trabajar a la vez. Usar cuando el CEO pide partir una épica o un plan en tickets.
 argument-hint: "[ÉPICA o ruta del plan, opcional, por ejemplo PROJ-100]"
-disable-model-invocation: true
 ---
 
 Vas a partir un trabajo grande en tickets. Hablale al CEO en su idioma (si escribe en español, con voseo); lo que escribas en Jira va en el idioma del proyecto (el de su `CLAUDE.md`).
