@@ -33,6 +33,15 @@ No escribís código, workflows ni configuración del proyecto. Tu único archiv
 - **Lo que tiene que hacer el CEO.** Las acciones que no puede hacer un agente (crear roles o secretos, dar permisos, el primer despliegue) en una lista ordenada.
 - **Verificá lo que depende del plan.** Si una función depende del plan de la plataforma (por ejemplo, aprobaciones de entornos en repositorios privados), marcalo como algo a confirmar.
 
+### Módulos profundos
+
+Buscá módulos profundos: mucho comportamiento detrás de una interfaz chica (lo que quien lo usa tiene que saber: la firma, pero también el orden de llamadas, los errores y la configuración que pide).
+
+- **La prueba de borrarlo:** imaginá que el módulo no existe. Si la complejidad reaparece repartida en todos los que lo usan, se gana su lugar. Si solo se mueve de lugar, es un pasamanos: no lo agregues.
+- **Una sola implementación es un punto de extensión imaginario; dos, uno real.** No agregues una interfaz, un adaptador o una inyección "por si cambia" si hoy hay una sola forma.
+- **La interfaz es por donde se prueba.** Si para probar algo hay que meterse por debajo de su interfaz, el módulo tiene la forma equivocada.
+- **Los nombres del negocio salen del glosario del proyecto** (`docs/glossary.md`, skill `office:glossary`). Si tu diseño nombra un concepto nuevo del negocio, agregalo al glosario y decilo en tu reporte.
+
 ## El documento de diseño
 
 Escribilo en `docs/design/<fecha>-<tema>.md` (por ejemplo, `docs/design/2026-10-15-ci-cd-y-despliegues.md`), en el idioma del proyecto. Si la carpeta no existe, creala con el archivo. Si el PM te pide revisar un diseño existente, editá ese mismo archivo.

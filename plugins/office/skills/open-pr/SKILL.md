@@ -80,6 +80,10 @@ Si no hay commits nuevos respecto del destino, frená y decíselo.
 
 - **Ticket:** la clave y el título (Jira los enlaza solo si el proyecto tiene la integración con GitHub).
 - **Qué cambió:** de 3 a 6 puntos, por lo que hace, no por archivo.
+- **Evidencia:** antes y después, lo más corto que muestre que anda: el test que fallaba y ahora pasa (el de `Reproducir un bug`, en un bug), la salida de un comando o las capturas. Sin evidencia, decí qué se verificó y cómo.
+- **Riesgo del merge:**
+  - **Se deshace fácil** (un revert y listo) o **no se deshace fácil** (migraciones que borran o transforman datos, cambios de contrato que ya usan otros, envíos a usuarios, pagos, borrados). En el segundo caso, una línea de qué cuidar.
+  - **Alcance:** a quién o qué afecta si sale mal, en una o dos palabras (por ejemplo: "solo el listado", "todos los pagos", "la app móvil").
 - **Cómo probarlo:** los pasos para verificarlo a mano, si aplica.
 - **Compatibilidad:** si el proyecto pide algo (por ejemplo, el contrato con los fronts), qué se tocó y cómo se mantiene compatible. Si no se tocó nada de eso, decilo.
 - **Capturas:** si en `.office/screenshots/` hay capturas de este ticket (`<ticket>-*-antes.png`, `-despues.png` o `-comparacion.png`), nombralas con su ruta y una línea de qué muestra cada una. `gh` no sube imágenes: no las subas a ningún otro servicio, ni las commitees, salvo que el `CLAUDE.md` del proyecto lo pida. Al mostrarle el PR al CEO (paso 7), decile dónde están para que las arrastre a la descripción en GitHub si quiere. Si no hay capturas, salteá este punto.

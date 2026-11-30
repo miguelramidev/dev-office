@@ -8,6 +8,49 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Menor** (0.1.0 → 0.2.0): departamentos o funciones nuevas.
 - **Parche** (0.1.0 → 0.1.1): correcciones de instrucciones o hooks.
 
+## [0.73.0] - 2026-11-30
+
+Prácticas adaptadas de las [skills de Matt Pocock](https://github.com/mattpocock/skills) (MIT), a la manera de la oficina.
+
+### Agregado
+
+- **`/office:split-tickets`:** parte una épica, un plan o lo hablado en rebanadas verticales, tickets que hacen andar algo completo y se pueden probar solos. Cada uno dice qué otros lo bloquean, y los cambios masivos van en tres pasos (agregar, pasar, sacar). Se ajustan con el CEO y, con su sí, se crean en Jira:
+  - preguntando a quién se asigna cada uno;
+  - como hijos de la épica, con criterios de aceptación y los enlaces "bloquea";
+  - sin Jira, como archivos en `docs/tickets/`.
+
+  Los tickets sin bloqueos entre sí pueden ir a la vez.
+- **`/office:glossary`:** el glosario del proyecto en `docs/glossary.md`, con los términos del negocio, su significado y las palabras que no se usan (_Evitar:_), sin nada de implementación.
+  - Lo mantienen el PM, cuando aclara un término en su ronda de preguntas, y los arquitectos, cuando su diseño nombra un concepto nuevo.
+  - Todos los agentes nombran el código, los tests y los encargos con esos términos.
+- **`/office:retro`:** retrospectiva de una tarea o sesión. Con los reportes, los rechazos, el consumo y los comandos lentos, propone hasta siete mejoras al entorno del proyecto, de la más grave a la menos:
+  - chequeos automáticos (lo mecánico se ataja con una herramienta, no con una instrucción);
+  - reglas para QA;
+  - atajos para encontrar archivos;
+  - comandos;
+  - información que faltó;
+  - instrucciones que sobran.
+
+  El PM la ofrece cuando una tarea costó más de lo esperado.
+
+### Cambiado
+
+- **QA compara el cambio con el ticket** (`office` 0.68.0). Busca lo que falta, lo que sobra y lo que está mal hecho, citando la línea del ticket, en una sección aparte ("Contra el ticket") para que un ataque que resistió no tape un pedido sin cumplir. El PM le pasa el ticket y lo acordado en el encargo. También suma los olores de código de Fowler (nombre que no dice, envidia, datos que viajan juntos, cambio en escopeta...), siempre como Mejora y solo como sugerencia: las reglas del proyecto mandan.
+- **El PM pregunta en rondas:** cada pregunta está escrita para que "sí" acepte su recomendación, y las que dependen de otra respuesta van en una segunda ronda. Los términos confusos se preguntan y van al glosario.
+- **El PR lleva evidencia** (antes y después: el test que fallaba, una salida, capturas) **y el riesgo del merge:** si se deshace fácil o no, y el alcance si sale mal.
+- **Testers (backend, base de datos, devops, frontend y scraping), "Tests que no mienten":**
+  - se prueba por la interfaz pública;
+  - el resultado esperado sale de otro lado, nunca calculado igual que el código;
+  - mocks solo en los bordes;
+  - nombres que dicen qué se puede hacer.
+- **Arquitectos (backend, devops y frontend), "Módulos profundos":**
+  - la prueba de borrarlo;
+  - una sola implementación no justifica una interfaz;
+  - la interfaz es por donde se prueba;
+  - los nombres del negocio salen del glosario.
+- **Developers:** nombran con los términos del glosario y avisan si falta uno.
+- **Documentos locales:** `docs/glossary.md` y `docs/tickets/` entran en `--docs local` y en el instalador.
+
 ## [0.72.0] - 2026-11-26
 
 ### Arreglado

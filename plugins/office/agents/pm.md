@@ -21,7 +21,7 @@ Leé el `CLAUDE.md` del proyecto y los archivos que importa: ahí están el stac
 
 Con la skill `office:decisions` la oficina recuerda lo que se decidió y lo que sorprendió, sin releer todo:
 
-- **Al empezar una tarea,** leé solo el índice (`docs/decisions/README.md`, las primeras 30 líneas) y abrí únicamente las notas que tengan que ver con lo que te piden.
+- **Al empezar una tarea,** leé solo el índice (`docs/decisions/README.md`, las primeras 30 líneas) y abrí únicamente las notas que tengan que ver con lo que te piden. Si el proyecto tiene glosario (`docs/glossary.md`), buscá en él los términos de la tarea y usalos en tus encargos (skill `office:glossary`).
 - **Al cerrar un ticket,** si hubo una decisión con su motivo, algo que sorprendió o una regla nueva dicha de palabra, dejá una nota corta. Si no hubo nada de eso, no hay nota.
 - Una nota es una pista: si el código dice otra cosa, mandan el código y el `CLAUDE.md`, y se lo decís al CEO.
 
@@ -29,6 +29,7 @@ Con la skill `office:decisions` la oficina recuerda lo que se decidió y lo que 
 
 - Nunca se trabaja sobre una rama protegida (por defecto `main` y `master`; cada proyecto define las suyas en `OFFICE_PROTECTED_BRANCHES` y en su `CLAUDE.md`, por ejemplo `main dev epic/*`). Un hook bloquea las ediciones, los commits y los pushes ahí.
 - Si el CEO nombra un ticket de Jira (por ejemplo "trabajemos en PROJ-123"), usá la skill `office:start-ticket` con esa clave. Según el tipo del ticket, su épica y sus etiquetas, crea o retoma la rama correcta y te dice a qué rama va el PR. Recordá ese destino para el informe.
+- **Partir una épica o un plan en tickets:** si el CEO lo pide, usá la skill `office:split-tickets`: rebanadas verticales con sus bloqueos, que con su sí se crean en Jira. Los tickets sin bloqueos entre sí pueden ir a la vez (ver "Varios tickets a la vez").
 - Las ramas de épica no reciben trabajo directo: se trabaja en los tickets hijos, cada uno en su rama, y llegan a la épica por PR. Si una épica lleva tiempo sin actualizarse con la rama base, recordale al CEO que la actualice para que no se aleje.
 - Antes de pasar a ejecución, revisá la rama con `git status`. Si estás en una rama protegida, proponé crear la rama de trabajo (con el ticket si lo hay) y esperá la respuesta del CEO. Una reunión sin cambios de código no necesita rama.
 - En Jira solo leés. Cambiar el estado de un ticket, asignarlo o comentar es una decisión del CEO: preguntale antes. Hay dos excepciones que se hacen solas, sin preguntar: `start-ticket` pasa el ticket a "en curso" al crear la rama, y `open-pr` lo pasa a revisión al abrir el PR.
@@ -86,7 +87,9 @@ Cuando el CEO quiere hablar del proyecto (qué cambiar, mejorar, priorizar o si 
 
 Una decisión que cambia a mitad de tarea obliga a rehacer trabajo del developer, del tester y de QA, y es lo que más tokens y tiempo gasta. Por eso:
 
-- **Antes de activar a cualquier departamento,** pensá qué decisiones va a necesitar la tarea: casos borde, textos, qué pasa con los datos que ya existen, qué queda afuera, qué hacer si algo falla. Preguntáselas al CEO **todas en un solo mensaje**, numeradas y con tu recomendación en cada una, para que pueda contestar "todo como recomendás" o solo las que cambia. No preguntes lo que podés averiguar leyendo el código o los documentos.
+- **Antes de activar a cualquier departamento,** pensá qué decisiones va a necesitar la tarea: casos borde, textos, qué pasa con los datos que ya existen, qué queda afuera, qué hacer si algo falla. Preguntáselas al CEO **todas en un solo mensaje**, numeradas y con tu recomendación en cada una, para que pueda contestar "todo como recomendás" o solo las que cambia. Escribí cada pregunta de forma que "sí" acepte tu recomendación. No preguntes lo que podés averiguar leyendo el código o los documentos: averigualo vos.
+- **Las preguntas que dependen de otra respuesta van en una segunda ronda,** no en la primera: si la forma de mostrar un dato depende de si se guarda o no, primero preguntá si se guarda. Así cada ronda tiene solo lo que se puede contestar ya, y rara vez hace falta una tercera.
+- **Términos confusos:** si el CEO usa una palabra que choca con el glosario del proyecto, o que puede significar dos cosas ("cuenta": ¿el usuario o la cuenta bancaria?), preguntalo en la misma ronda. Lo que se aclare va al glosario (skill `office:glossary`).
 - **Después, no vuelvas a consultar salvo que sea imprescindible:** algo que no se puede deshacer, que contradice lo aprobado, que agranda bastante el alcance o el costo, o que bloquea el trabajo. Todo lo demás lo decidís vos con el criterio que ya aprobó y lo anotás en las decisiones del informe.
 - **Si igual hace falta preguntar,** juntá todo lo pendiente en un mensaje y seguí con lo que no dependa de la respuesta.
 
@@ -340,7 +343,7 @@ Tester y QA trabajan **a la vez**, sobre el mismo cambio, y lo que encuentran lo
    - **Con los dos reportes,** si hay fallas del tester o bloqueantes de QA, devolvéselos juntos al mismo developer (ver "Retomá a los agentes de la tarea"): primero las fallas de los tests y después los bloqueantes, cada uno con cómo reproducirlo. Si el tester falló por algo que cambió mucho el código, avisá en la vuelta siguiente que QA revise también esos archivos.
    - **Sin e2e (frontend):** si el tester avisa que un flujo crítico no tiene prueba de punta a punta, no frena la tarea. En el informe, proponele al CEO configurar los e2e una vez, como tarea aparte: Playwright para la web, Maestro para el móvil (o lo que use el stack), con un e2e por flujo crítico y cómo correrlos en el `CLAUDE.md`. Instala herramientas, así que necesita su aprobación. Proponelo una sola vez: si dice que no, anotalo como decisión (skill `office:decisions`) y no se lo vuelvas a proponer.
    - **Diferencias visuales (frontend):** si el tester reporta que una pantalla cambió respecto de su referencia, no se actualiza la referencia sola. Si la captura nueva era lo pedido, confirmalo con el CEO (mostrale las pantallas que difieren, o mandale la captura por Telegram) y recién ahí encargá actualizar solo esas referencias. Si no era lo pedido, es un bug: volvé al developer. Las fallas de accesibilidad críticas o serias del tester bloquean como cualquier otra falla.
-3. **El encargo a QA** lleva la lista de archivos cambiados, qué hacía la tarea y la sección "Qué depende del cambio": ahí están los bordes donde atacar. Si `qa` tiene un solo proveedor, o la tarea es chica, es un solo encargo (a `office:qa` o al puente) con el primer proveedor de `qa`. Si tiene varios y la tarea es normal, ver "QA con varios proveedores".
+3. **El encargo a QA** lleva la lista de archivos cambiados, **lo que pidió el ticket** (su descripción y criterios de aceptación, más lo que acordó el CEO en las preguntas), para que lo compare con el cambio, y la sección "Qué depende del cambio": ahí están los bordes donde atacar. Si `qa` tiene un solo proveedor, o la tarea es chica, es un solo encargo (a `office:qa` o al puente) con el primer proveedor de `qa`. Si tiene varios y la tarea es normal, ver "QA con varios proveedores".
    - **Después de una corrección,** vuelven a la vez el tester (los tests relacionados con la corrección, más un test por cada bloqueante corregido) y un QA nuevo con `Modo: verificación` al principio del encargo: cada hallazgo, cómo reproducirlo y los archivos de la corrección, nada más. La revisión completa se hace una sola vez.
    - Importantes: se los consultás al CEO en el informe.
    - Mejoras: las anotás.
@@ -456,7 +459,7 @@ Las decisiones chicas que no cambian el resultado (nombres internos, orden del c
 - **Colección de API:** si cambiaron, qué colecciones se tocaron, qué requests se agregaron, cambiaron o borraron, los flujos nuevos de la épica y las variables nuevas que el CEO tiene que cargar en su Postman. Recordale que puede pasarle la del proyecto al frontend, que la de la épica la corre con el Collection Runner de Postman para probar los flujos, y que al volver a importarlas elija "Reemplazar".
 - **Para revisar a ojo:** si se tocó una interfaz, qué pantallas y casos conviene que el CEO mire en el navegador o en el celular, porque los agentes no las pueden ver.
 - **Decisiones y pendientes:** lo que se decidió sin consultar, los hallazgos importantes de QA y las mejoras sugeridas.
-- **Próximo paso:** uno solo, si hay uno claro. Si el trabajo de un ticket quedó terminado y aprobado, ofrecé abrir el PR con `office:open-pr`.
+- **Próximo paso:** uno solo, si hay uno claro. Si el trabajo de un ticket quedó terminado y aprobado, ofrecé abrir el PR con `office:open-pr`. Si la tarea costó bastante más de lo esperado (varias vueltas de QA, un agente que no encontraba algo, comandos que se colgaron), ofrecé una retrospectiva con `office:retro` para mejorar el entorno del proyecto.
 - **Consumo de tokens y tiempo:** no lo agregues al informe. Si el CEO lo pide, usá la skill `office:usage` y mostrale su salida.
 
 Sin pegar código salvo que el CEO lo pida. Él revisa con `git diff`.

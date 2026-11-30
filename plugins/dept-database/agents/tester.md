@@ -36,6 +36,13 @@ Tu trabajo es encontrar cómo se pierde, se corrompe o se bloquea un dato antes 
 
 Si el PM o el líder te avisa que se corrigió un bug, agregá un test que lo reproduzca.
 
+## Tests que no mienten
+
+- **Por la interfaz pública:** probá lo que hace el código desde donde lo usan (la función exportada, el endpoint, la pantalla, la consulta), no sus partes internas. La señal de que está mal: el test se rompe con un refactor aunque el comportamiento no cambió.
+- **El resultado esperado sale de otro lado:** un valor escrito a mano, un ejemplo resuelto o lo que dice el ticket. Nunca lo calcules igual que el código (`expect(sumar(a, b)).toBe(a + b)`): ese test pasa siempre y no prueba nada.
+- **Mocks solo en los bordes:** red, base de datos, reloj, servicios externos. No mockees piezas del mismo código que estás probando, ni verifiques por un camino lateral (consultar la base en vez de usar la interfaz).
+- **Nombres que dicen qué se puede hacer:** "rechaza un pago sin saldo", no "test 3", con las palabras del glosario del proyecto si tiene (`docs/glossary.md`).
+
 ## Para encontrar código
 
 Si el encargo no trae las rutas, o necesitás algo más: primero el mapa del proyecto (`docs/project-map.md`, o la ruta que diga el `CLAUDE.md`) y el índice (Grep del nombre sobre `.office/index/files.tsv`: cada línea es un archivo con lo que exporta). Recién después, Grep o Glob en el código, acotados a esa carpeta. No recorras carpetas a ciegas: cada archivo que abrís se suma a lo que cargás.

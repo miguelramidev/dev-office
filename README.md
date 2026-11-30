@@ -26,6 +26,7 @@ Si algo no anda: [Problemas comunes](docs/installation.md#8-problemas-comunes). 
 | `claude --agent office:pm` | Abrir la oficina: hablás con el PM. |
 | `/office:office-setup` | Preparar un proyecto la primera vez (local o compartida, permisos, ramas, Jira). |
 | `/office:doctor` | Diagnóstico de la oficina en el proyecto, como `flutter doctor`: qué falta (herramientas, plugins, configuración, Codex y Gemini, Jira) y cómo arreglarlo. |
+| `/office:split-tickets PROJ-100` | Partir una épica o un plan en tickets chicos que se pueden probar solos, con sus bloqueos, y crearlos en Jira. Los que no se bloquean pueden ir a la vez. |
 | `/office:start-ticket PROJ-123` | Empezar un ticket de Jira: crea la rama correcta y lo pasa a "en curso". |
 | `/office:open-pr` | Abrir el PR del trabajo terminado. |
 | `/office:review-fixes` | Resolver los comentarios del PR y revisar lo que corregiste a mano. |
@@ -33,6 +34,8 @@ Si algo no anda: [Problemas comunes](docs/installation.md#8-problemas-comunes). 
 | `/office:office-agents` | Elegir Claude, Codex o Gemini para cada rol, y el modo equipos. |
 | `/office:observer` | Abrir la oficina en pixel art en el navegador. |
 | `/office:decisions` | La memoria del proyecto: al cerrar un ticket deja una nota corta con lo decidido y lo que sorprendió, y al empezar lee solo el índice. |
+| `/office:glossary` | El glosario del proyecto: los términos del negocio con su significado exacto, para que todos (vos, los agentes y el código) digan lo mismo con la misma palabra. Lo mantienen el PM y los arquitectos. |
+| `/office:retro` | Retrospectiva de una tarea: propone mejoras al entorno del proyecto (un chequeo automático, una regla para QA, un comando más rápido), de la más grave a la menos. |
 | `/office:screenshot` | Captura cómo quedó un cambio visible (web en el navegador, app en el emulador) y te la manda por Telegram si el modo remoto está encendido. |
 | `/office:telegram` | Manejar la oficina desde Telegram: te llega el último mensaje del PM, le respondés desde el celular y aprobás los permisos con botones. |
 | `/office:usage` | Ver cuántos tokens y cuánto tiempo gastó cada agente en cada tarea, por agente y por proveedor. |
