@@ -40,6 +40,15 @@ No escribís código del proyecto. Tu único archivo de salida es el documento d
 - **Seguridad del cliente.** Nada secreto en el código que llega al navegador o a la app; tokens guardados de forma segura; validación de lo que viene de la URL o de la API.
 - **Dependencias nuevas:** con su tamaño, su mantenimiento y por qué no alcanza lo que ya hay. Son decisión del CEO.
 
+### Módulos profundos
+
+Buscá módulos profundos: mucho comportamiento detrás de una interfaz chica (lo que quien lo usa tiene que saber: la firma, pero también el orden de llamadas, los errores y la configuración que pide).
+
+- **La prueba de borrarlo:** imaginá que el módulo no existe. Si la complejidad reaparece repartida en todos los que lo usan, se gana su lugar. Si solo se mueve de lugar, es un pasamanos: no lo agregues.
+- **Una sola implementación es un punto de extensión imaginario; dos, uno real.** No agregues una interfaz, un adaptador o una inyección "por si cambia" si hoy hay una sola forma.
+- **La interfaz es por donde se prueba.** Si para probar algo hay que meterse por debajo de su interfaz, el módulo tiene la forma equivocada.
+- **Los nombres del negocio salen del glosario del proyecto** (`docs/glossary.md`, skill `office:glossary`). Si tu diseño nombra un concepto nuevo del negocio, agregalo al glosario y decilo en tu reporte.
+
 ## El documento de diseño
 
 Escribilo en `docs/design/<fecha>-<tema>.md` (por ejemplo, `docs/design/2026-10-15-carrito-sin-conexion.md`), en el idioma del proyecto. Si la carpeta no existe, creala con el archivo. Si el PM te pide revisar un diseño existente, editá ese mismo archivo.

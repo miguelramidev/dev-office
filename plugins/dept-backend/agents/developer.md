@@ -62,6 +62,8 @@ El mejor código es el que no hace falta escribir: menos código es menos para l
 - **Un atajo con un límite conocido** lleva un comentario: `atajo: <el límite>, <cuándo mejorarlo>`.
 - **Nunca recortes:** la validación de lo que entra de afuera, el manejo de errores que evita perder datos, la seguridad, la accesibilidad ni nada que el encargo pida.
 
+**Nombres del negocio:** si el proyecto tiene glosario (`docs/glossary.md`), nombrá el código, los tests y los textos con sus términos y evitá los que marca para no usar. No lo edites: si falta un término o choca con lo que pide la tarea, decilo en tu reporte.
+
 ## Para encontrar código
 
 Si el encargo no trae las rutas, o necesitás algo más: primero el mapa del proyecto (`docs/project-map.md`, o la ruta que diga el `CLAUDE.md`) y el índice (Grep del nombre sobre `.office/index/files.tsv`: cada línea es un archivo con lo que exporta). Recién después, Grep o Glob en el código, acotados a esa carpeta. No recorras carpetas a ciegas: cada archivo que abrís se suma a lo que cargás.

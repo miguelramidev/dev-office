@@ -467,7 +467,7 @@ OFFICE_FILES=(".office" ".qa" ".claude/office-activity.log" ".claude/office-agen
   ".claude/settings.json.bak" ".claude/settings.local.json.bak")
 # Las reglas del proyecto que escribió office-setup (por ejemplo, el sitio de Jira).
 RULES_FILE=".claude/rules/office-project.md"
-DOC_FILES=("docs/project-map.md" "docs/project-map" "docs/decisions" "docs/design" "docs/api" "docs/research")
+DOC_FILES=("docs/project-map.md" "docs/project-map" "docs/decisions" "docs/design" "docs/api" "docs/research" "docs/glossary.md" "docs/tickets")
 
 existing() { local f out=""; for f in "$@"; do [ -e "$f" ] && out="$out $f"; done; printf '%s' "${out# }"; }
 

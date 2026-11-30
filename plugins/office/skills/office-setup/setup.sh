@@ -152,7 +152,7 @@ WORK_FILES=(".qa/" ".office/" ".claude/office-activity.log" ".claude/settings.js
 # equipo ya subió a git sigue en git.
 LOCAL_FILES=(".claude/" ".mcp.json")
 # Los documentos que genera la oficina, si el proyecto los quiere locales.
-DOC_FILES=("docs/project-map.md" "docs/project-map/" "docs/decisions/" "docs/design/" "docs/api/" "docs/research/")
+DOC_FILES=("docs/project-map.md" "docs/project-map/" "docs/decisions/" "docs/design/" "docs/api/" "docs/research/" "docs/glossary.md" "docs/tickets/")
 
 # Saca de un settings lo que puso la oficina: sus reglas base, el modo de permisos, sus
 # variables y el PM por defecto. Las reglas propias del proyecto quedan.

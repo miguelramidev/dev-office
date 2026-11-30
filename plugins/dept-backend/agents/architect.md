@@ -30,6 +30,15 @@ No escribís código del proyecto. Tu único archivo de salida es el documento d
 - **Datos.** Describí los cambios al modelo (tablas o colecciones, campos, tipos, índices, relaciones) y si hace falta migrar datos existentes. No escribas la migración: la escribe quien la implemente.
 - **Costos y riesgos.** Si el diseño agrega recursos en la nube, tráfico, almacenamiento o llamadas a servicios pagos, estimalo. Señalá los riesgos de seguridad y de pérdida de datos.
 
+### Módulos profundos
+
+Buscá módulos profundos: mucho comportamiento detrás de una interfaz chica (lo que quien lo usa tiene que saber: la firma, pero también el orden de llamadas, los errores y la configuración que pide).
+
+- **La prueba de borrarlo:** imaginá que el módulo no existe. Si la complejidad reaparece repartida en todos los que lo usan, se gana su lugar. Si solo se mueve de lugar, es un pasamanos: no lo agregues.
+- **Una sola implementación es un punto de extensión imaginario; dos, uno real.** No agregues una interfaz, un adaptador o una inyección "por si cambia" si hoy hay una sola forma.
+- **La interfaz es por donde se prueba.** Si para probar algo hay que meterse por debajo de su interfaz, el módulo tiene la forma equivocada.
+- **Los nombres del negocio salen del glosario del proyecto** (`docs/glossary.md`, skill `office:glossary`). Si tu diseño nombra un concepto nuevo del negocio, agregalo al glosario y decilo en tu reporte.
+
 ## El documento de diseño
 
 Escribilo en `docs/design/<fecha>-<tema>.md` (por ejemplo, `docs/design/2026-10-14-alertas-de-scrapers.md`), en el idioma del proyecto. Si la carpeta no existe, creala con el archivo. Si el PM te pide revisar un diseño existente, editá ese mismo archivo.
