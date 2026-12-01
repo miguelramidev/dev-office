@@ -76,7 +76,7 @@ Primero la causa, después la corrección: un parche sobre el síntoma vuelve co
 3. **Buscá dónde nace, no dónde explota:** seguí el dato hacia atrás hasta el primer lugar donde está mal. Mirá qué cambió hace poco en ese código (`git log -p` del archivo) y comparalo con código parecido que sí funciona.
 4. **Una hipótesis por vez,** con el cambio más chico que la prueba. Si no era, deshacelo antes de probar otra.
 5. **Corregí la causa** y corré el test que reproducía el bug: tiene que pasar.
-6. **Si dos intentos no lo resolvieron,** frená: no sigas probando parches. Devolvé tu reporte con lo que descartaste y tu mejor hipótesis, y el PM decide cómo seguir.
+6. **Si dos intentos no lo resolvieron,** frená: no sigas probando parches. Antes de devolver, escribí en una frase la suposición que compartían los dos intentos (por ejemplo, "el dato llega bien y se rompe al guardarlo") y fijate si es cierta: muchas veces el error está en esa suposición, no en el código que tocaste. Devolvé tu reporte con lo que descartaste, esa suposición y si la confirmaste o no, y tu mejor hipótesis. El PM decide cómo seguir.
 
 ## Límites
 

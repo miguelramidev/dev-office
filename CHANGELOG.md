@@ -8,6 +8,23 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Menor** (0.1.0 → 0.2.0): departamentos o funciones nuevas.
 - **Parche** (0.1.0 → 0.1.1): correcciones de instrucciones o hooks.
 
+## [0.74.0] - 2026-11-30
+
+Reglas adaptadas de [ub-mode](https://github.com/unclebob/ub-mode) (MIT), de Robert C. Martin. Lo que choca con la oficina (commitear y empujar a la rama principal, limpiar worktrees) queda afuera, igual que sus herramientas de métricas por ahora: no soportan Dart y son muy nuevas.
+
+### Cambiado
+
+- **Developers de backend, frontend y scraping, "Tipos y bordes":**
+  - que un estado imposible no se pueda escribir;
+  - validar los datos de afuera una vez, en la entrada, y adentro confiar;
+  - la lógica de negocio en funciones puras;
+  - no silenciar al compilador ni al linter (`as any`, `@ts-ignore`, `!`, `eslint-disable`, `dynamic` o `// ignore:` en Dart, `# type: ignore`) sin el motivo escrito al lado.
+- **Developer de base de datos:** que lo imposible no se pueda guardar, con restricciones del esquema y tipos precisos.
+- **"Cuando es un bug", en todos los developers:** después de dos intentos fallidos, escriben en una frase la suposición que compartían y la comprueban antes de devolver.
+- **Testers, "La prueba de la nada":** si el test seguiría pasando aunque todas las funciones devolvieran nada, se rehace o se borra.
+- **Arquitectos:** ante un requisito nuevo, rediseñar en vez de agregar un parche, y entregarlo en partes.
+- **QA:** marca cuando el cambio silencia al compilador o al linter: Importante sin motivo escrito, y Bloqueante si las reglas del proyecto lo prohíben (`office` 0.68.1).
+
 ## [0.73.0] - 2026-11-30
 
 Prácticas adaptadas de las [skills de Matt Pocock](https://github.com/mattpocock/skills) (MIT), a la manera de la oficina.

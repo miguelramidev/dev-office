@@ -39,6 +39,7 @@ Buscá módulos profundos: mucho comportamiento detrás de una interfaz chica (l
 
 - **La prueba de borrarlo:** imaginá que el módulo no existe. Si la complejidad reaparece repartida en todos los que lo usan, se gana su lugar. Si solo se mueve de lugar, es un pasamanos: no lo agregues.
 - **Una sola implementación es un punto de extensión imaginario; dos, uno real.** No agregues una interfaz, un adaptador o una inyección "por si cambia" si hoy hay una sola forma.
+- **Rediseñá en vez de agregar un parche.** Ante un requisito nuevo, no lo cuelgues del diseño viejo: pensá qué habrías construido si el requisito hubiera estado desde el principio. Si es distinto de lo que hay, proponelo y entregalo en partes que se puedan probar (el plan de implementación); si se parece, extendé lo que existe.
 - **La interfaz es por donde se prueba.** Si para probar algo hay que meterse por debajo de su interfaz, el módulo tiene la forma equivocada.
 - **Los nombres del negocio salen del glosario del proyecto** (`docs/glossary.md`, skill `office:glossary`). Si tu diseño nombra un concepto nuevo del negocio, agregalo al glosario y decilo en tu reporte.
 
