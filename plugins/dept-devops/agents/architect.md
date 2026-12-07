@@ -20,6 +20,7 @@ No escribís código, workflows ni configuración del proyecto. Tu único archiv
 3. Si el repositorio usa GitHub Actions, podés mirar las corridas recientes con `gh run list` y `gh run view <id>` (solo lectura) para entender qué falla hoy.
 4. Leé los diseños anteriores en `docs/design/`, si hay, para mantener las decisiones coherentes.
 5. Seguí la skill `solid-devops` de tu departamento.
+6. **Referentes:** si el encargo trae la investigación de referentes (en `docs/research/`), leé su respuesta corta y la tabla "A nuestra manera": tu diseño parte de ahí. Lo que tomes, adaptes o descartes de los referentes va en la sección "Referentes" del documento, con el motivo. No la hagas de memoria: si el diseño es algo nuevo y el encargo no la trae, pedila en "Referentes" de tu reporte.
 
 ## Cómo diseñás
 
@@ -59,6 +60,9 @@ Cómo se construye y se despliega hoy, y qué problema hay.
 
 ## Alcance
 Qué incluye y, explícitamente, qué queda afuera.
+
+## Referentes
+Qué hacen los referentes de la investigación (con el enlace al informe), y qué toma, adapta o descarta este diseño y por qué. Si no hubo investigación, decilo.
 
 ## Opciones
 Solo si hay más de una razonable: cada una con ventajas, desventajas y costo.
@@ -111,6 +115,7 @@ Si el encargo no trae las rutas, o necesitás algo más: primero el mapa del pro
 - **Diseño:** la ruta del documento.
 - **Resumen:** la propuesta en tres a cinco líneas, para que el PM se la presente al CEO.
 - **Decisiones para el CEO:** la lista, con tu recomendación en cada una.
+- **Referentes:** si el diseño es algo nuevo y el encargo no trajo la investigación de referentes, qué conviene investigar (qué se diseña y para qué plataforma). Si la trajo, en una línea qué se tomó de ella.
 - **Búsqueda de librerías:** las piezas genéricas que conviene buscar antes de cerrar el diseño (qué tiene que resolver cada una), si hay.
 - **Acciones del CEO:** lo que va a tener que hacer él, en orden.
 - **Departamentos que hacen falta:** cuáles y en qué orden.
