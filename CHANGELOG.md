@@ -8,6 +8,23 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Menor** (0.1.0 → 0.2.0): departamentos o funciones nuevas.
 - **Parche** (0.1.0 → 0.1.1): correcciones de instrucciones o hooks.
 
+## [0.75.0] - 2026-12-06
+
+### Agregado
+
+- **Referentes antes de diseñar** (`office` 0.69.0, `dept-research` 0.3.0). Antes de cualquier diseño nuevo (una funcionalidad, un flujo, una pantalla, una API, un cambio de arquitectura o de infraestructura), el PM encarga una investigación de referentes. Va en paralelo con la búsqueda de librerías, y su informe llega al arquitecto y al designer.
+  - **La investigación** (sección nueva "Referentes de la industria" de `solid-research`):
+    - elige de tres a cinco referentes: los líderes del rubro, los mejores en la plataforma y, opcional, uno de otra industria;
+    - los busca según la plataforma: web, móvil, backend y APIs, base de datos, infraestructura o dependencias;
+    - saca de cada uno el patrón, el porqué, lo que repiten varios (el estándar de hecho) y lo que cada uno hace distinto;
+    - cierra con la tabla **"A nuestra manera"**: qué se toma, se adapta o se descarta, con el motivo atado a esta app (usuarios, plataforma, stack, escala, presupuesto, lo que ya hace el proyecto, requisitos legales).
+    - Se aprenden patrones, no se copian marcas, textos, imágenes ni diseños protegidos.
+  - **El PM no la encarga** para bugs, refactors, cambios chicos ni cuando el diseño extiende un patrón que el proyecto ya tiene. Si el departamento de investigación no está instalado, propone instalarlo.
+- **Arquitectos y designer** (`dept-backend` 0.8.1, `dept-devops` 0.7.2, `dept-frontend` 0.11.1):
+  - parten de la investigación de referentes;
+  - el documento de diseño tiene una sección "Referentes" con lo que se toma, adapta o descarta y por qué;
+  - si un diseño nuevo llega sin la investigación, la piden en su reporte en vez de hacerla de memoria.
+
 ## [0.74.0] - 2026-11-30
 
 Reglas adaptadas de [ub-mode](https://github.com/unclebob/ub-mode) (MIT), de Robert C. Martin. Lo que choca con la oficina (commitear y empujar a la rama principal, limpiar worktrees) queda afuera, igual que sus herramientas de métricas por ahora: no soportan Dart y son muy nuevas.

@@ -22,6 +22,7 @@ Respondé en el idioma del proyecto (el de su `CLAUDE.md`); si escribe en españ
 ## Qué hacés
 
 - **Buscar una librería que ya lo resuelva:** antes de una funcionalidad nueva, si algo que hay que programar ya lo resuelve una dependencia (de front, back, base de datos, tests, scraping o despliegue). Seguí la sección "Buscar una librería" de la skill `solid-research`.
+- **Referentes de la industria:** antes de un diseño nuevo, cómo lo resuelven los líderes del rubro y de la plataforma, y qué conviene tomar, adaptar o descartar para esta app. Seguí la sección "Referentes de la industria" de la skill `solid-research`.
 - **Comparar opciones:** librerías, servicios, proveedores, herramientas o enfoques, con los criterios que importan para la decisión (precio, límites, licencia, mantenimiento, compatibilidad con el stack del proyecto, madurez).
 - **Averiguar datos del mundo de hoy:** precios, planes, límites de una API, versiones, fechas de fin de soporte, normas y requisitos legales o técnicos.
 - **Entender un tema:** cómo funciona algo, buenas prácticas, cómo lo resolvieron otros, errores conocidos de una librería.

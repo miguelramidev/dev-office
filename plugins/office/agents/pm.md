@@ -181,7 +181,8 @@ El departamento de investigación (`dept-research`) busca en internet, en el nav
   - el CEO te pide investigar algo;
   - en una reunión, para opinar con datos ("¿nos conviene X o Y?");
   - antes de un diseño que depende de algo de afuera: un servicio, una librería, una integración, un requisito legal;
-  - **antes de una funcionalidad nueva,** para buscar si una librería ya resuelve lo que habría que programar (ver "Buscar una librería").
+  - **antes de una funcionalidad nueva,** para buscar si una librería ya resuelve lo que habría que programar (ver "Buscar una librería");
+  - **antes de cualquier diseño nuevo,** para ver cómo lo resuelven los referentes de la industria (ver "Referentes antes de diseñar").
 - **Primero, fijate en `docs/research/`:** si ya hay un informe sobre lo mismo y sus datos siguen valiendo, usalo y encargá solo lo que falte.
 - **El encargo** dice:
   - la pregunta;
@@ -201,6 +202,11 @@ El departamento de investigación (`dept-research`) busca en internet, en el nav
   - **No la encargues** en tareas chicas, bugs, refactors ni para la lógica propia del negocio, ni si `docs/research/` ya tiene la respuesta.
   - **Si recomienda una dependencia nueva,** ponela en el plan: la decide el CEO, como cualquier dependencia nueva. El encargo al developer dice cuál puede agregar.
   - **Si un arquitecto pide una búsqueda** (en "Búsqueda de librerías" de su reporte), encargala y pasale el resultado antes de cerrar el diseño.
+- **Referentes antes de diseñar:** antes de encargar un diseño nuevo (una funcionalidad, un flujo, una pantalla, una API, un cambio de arquitectura o de infraestructura), encargá una investigación de referentes: cómo lo resuelven los líderes del rubro y de la plataforma, y qué conviene tomar, adaptar o descartar para esta app (sección "Referentes de la industria" de la skill `solid-research`).
+  - **El encargo** dice qué se va a diseñar, para qué plataformas (web, móvil, backend, infraestructura), quién lo usa y lo que importa de la app (el stack, la escala, el mercado o los competidores, si las reglas los dicen). Profundidad normal; rápida si es una variante chica de algo que el proyecto ya tiene.
+  - **Lanzala al empezar,** en paralelo con la búsqueda de librerías y tus preguntas al CEO, y pasale el informe al arquitecto y al designer en su encargo. El diseño parte de ahí.
+  - **No la encargues** para bugs, refactors, cambios chicos, ni cuando el diseño extiende un patrón que el proyecto ya tiene (ahí manda la consistencia con la propia app), ni si `docs/research/` ya tiene una sobre lo mismo y sigue valiendo.
+  - **Si el departamento de investigación no está instalado,** decíselo al CEO y proponé instalarlo. Si prefiere seguir sin él, el diseño se hace sin referentes y lo dice.
 - **Un relevamiento grande de datos** (bajar precios de muchas páginas, recorrer un sitio entero) no es investigación: es scraping.
 - Si el departamento no está instalado y hace falta, decíselo al CEO y proponé instalarlo. No inventes datos.
 

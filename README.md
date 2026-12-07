@@ -61,7 +61,7 @@ Si algo no anda: [Problemas comunes](docs/installation.md#8-problemas-comunes). 
 ```
 
 1. **Reunión.** Hablás con el PM sobre qué cambiar, mejorar o priorizar. Opina, te contradice si hace falta y te propone opciones. No activa a nadie hasta que decidas.
-2. **Diseño.** Para funciones nuevas o cambios grandes, los roles de diseño (el arquitecto de backend y el designer de frontend) escriben una propuesta en `docs/design/` y vos la aprobás antes de que se programe. Los bugs y ajustes chicos se saltean este paso.
+2. **Diseño.** Para funciones nuevas o cambios grandes, primero el departamento de investigación mira cómo lo resuelven los referentes de la industria en esa plataforma (web, móvil, backend). Después, los roles de diseño (los arquitectos y el designer de frontend) escriben una propuesta en `docs/design/` que dice qué se toma, qué se adapta y qué se descarta para tu app, y vos la aprobás antes de que se programe. Los bugs y ajustes chicos se saltean este paso.
 3. **Ejecución.** Con tu decisión, el PM arma un plan, lo aprobás y activa solo a los departamentos que hacen falta. El resto no trabaja ni gasta tokens.
 4. **Calidad.** Todo el código pasa por el tester del departamento y por QA, que trabajan a la vez. Lo que encuentran los dos vuelve al departamento en una sola vuelta, con un máximo de 3. Los tests que se corren son los relacionados con el cambio; la suite completa, una sola vez, al abrir el PR.
 5. **Informe.** El PM te entrega un resumen por departamento: qué se hizo, qué archivos cambiaron, resultados de calidad y decisiones pendientes. Si querés ver cuántos tokens y cuánto tiempo gastó cada agente, pedilo con `/office:usage`.
@@ -106,7 +106,7 @@ Se actualizan cada vez que cambia un endpoint, así siempre tenés la API de tu 
 | `dept-scraper` | Developer y tester de scraping, skills de scraping responsable, descubrir la API interna de un sitio y anti-bloqueo (huella y proxies, si el proyecto lo activa) | Sonnet        |
 | `dept-docs` | Redactor y revisor de documentación (README, guías, referencia, changelog), skill de documentación sólida | Sonnet |
 | `dept-devops` | Arquitecto, developer y tester de CI/CD, despliegues, infraestructura como código, contenedores y servidores, skill de DevOps sólido | Arquitecto: Opus; developer y tester: Sonnet |
-| `dept-research` | Investigador y verificador: buscan en internet, en el navegador, en el código y en las herramientas conectadas, y entregan un informe con fuentes en `docs/research/`. Antes de una funcionalidad nueva, buscan si una librería ya resuelve lo que habría que programar; skill de investigación sólida | Sonnet |
+| `dept-research` | Investigador y verificador: buscan en internet, en el navegador, en el código y en las herramientas conectadas, y entregan un informe con fuentes en `docs/research/`. Antes de una funcionalidad nueva, buscan si una librería ya resuelve lo que habría que programar, y antes de un diseño, cómo lo resuelven los referentes de la industria; skill de investigación sólida | Sonnet |
 
 Cada departamento es un plugin aparte: instalás solo los que tu proyecto necesita. Todos dependen de `office`.
 
