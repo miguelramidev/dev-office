@@ -8,6 +8,15 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Menor** (0.1.0 → 0.2.0): departamentos o funciones nuevas.
 - **Parche** (0.1.0 → 0.1.1): correcciones de instrucciones o hooks.
 
+## [0.76.0] - 2026-12-28
+
+### Agregado
+
+- **Aviso de versión nueva** (`office` 0.70.0). Al abrir `claude`, si hay una versión nueva de la oficina o de algún departamento instalado en el proyecto, te lo avisa con las versiones (`office 0.69.1 → 0.70.0`) y cómo actualizar (`/office:update`).
+  - **No demora la apertura:** revisa el repositorio del marketplace como mucho una vez por día, en segundo plano (`OFFICE_UPDATE_CHECK_HOURS` lo cambia).
+  - **No gasta tokens:** el aviso es para el CEO, no entra en el contexto del PM.
+  - **Sin internet, no dice nada.** `OFFICE_UPDATE_CHECK=off` lo apaga.
+
 ## [0.75.1] - 2026-12-28
 
 ### Arreglado
