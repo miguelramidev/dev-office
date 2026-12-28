@@ -8,6 +8,14 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Menor** (0.1.0 → 0.2.0): departamentos o funciones nuevas.
 - **Parche** (0.1.0 → 0.1.1): correcciones de instrucciones o hooks.
 
+## [0.75.1] - 2026-12-28
+
+### Arreglado
+
+- **"UserPromptSubmit hook failed" y "Stop hook failed" (código 144) con Telegram** (`office` 0.69.1, `office-telegram.sh` v10). Cada vez que mandabas un mensaje o el PM terminaba de responder, el escuchador nuevo de Telegram mataba al anterior con `kill`. Claude Code mostraba esa salida por señal como un hook que falló.
+  - **El escuchador anterior ya no se mata:** ve que lo reemplazaron y sale solo, con 0, en menos de un segundo. Lo mismo al apagar el modo remoto.
+  - **Si igual le llega una señal** (por ejemplo, porque Claude Code cierra la sesión), sale con 0.
+
 ## [0.75.0] - 2026-12-06
 
 ### Agregado

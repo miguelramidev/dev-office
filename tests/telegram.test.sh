@@ -153,6 +153,19 @@ if command -v timeout >/dev/null 2>&1; then
   timeout 3 bash -c "printf '{}' | bash '$SCRIPT' hook listen" 2>/dev/null; code=$?
   expect "sin mensajes nuevos, hook listen se queda esperando" '[ $code -eq 124 ]'
 fi
+# Un escuchador nuevo reemplaza al anterior sin matarlo: el anterior sale solo, con 0 (si lo
+# cortara una señal, Claude Code lo mostraría como "hook failed" con código 143 o 144).
+hook listen '{"hook_event_name":"Stop"}' >/dev/null 2>&1 &
+first=$!
+sleep 1
+hook listen '{"hook_event_name":"UserPromptSubmit"}' >/dev/null 2>&1 &
+second=$!
+for _ in 1 2 3 4 5 6; do kill -0 "$first" 2>/dev/null || break; sleep 1; done
+wait "$first"; code=$?
+expect "el escuchador anterior sale solo y con 0 cuando arranca uno nuevo" '[ $code -eq 0 ]'
+expect "el nuevo sigue escuchando" 'kill -0 "$second" 2>/dev/null'
+kill -TERM "$(cat "$STATE/listen.pid")" 2>/dev/null; wait "$second"; code=$?
+expect "si lo cortan con una señal, sale con 0" '[ $code -eq 0 ]'
 
 # --- inbox: el PM lee los mensajes ---------------------------------------------------------
 printf '%s\n%s\n' 1 "¿Sigo?" >"$STATE/awaiting"

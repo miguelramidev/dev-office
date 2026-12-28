@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# office-telegram-version: 9
+# office-telegram-version: 10
 # La oficina remota por Telegram: el último mensaje del PM te llega al chat, le respondés
 # desde el celular y la oficina sigue; los permisos se aprueban con botones.
 #
@@ -342,9 +342,12 @@ hook_listen() {
   # Si respondés desde la terminal, ya no hay nada que recordarte.
   [ "$ev" = UserPromptSubmit ] && rm -f "$STATE/awaiting"
   mkdir -p "$STATE" || exit 0
-  local old notified n i=0
-  old=$(cat "$STATE/listen.pid" 2>/dev/null)
-  [ -n "$old" ] && [ "$old" != "$$" ] && kill "$old" 2>/dev/null
+  local notified n i=0
+  # El escuchador anterior no se mata: ve que listen.pid ya no es suyo y sale solo, con 0, en
+  # menos de un segundo. Si se lo cortara con una señal, Claude Code lo mostraría como un hook
+  # que falló ("UserPromptSubmit hook failed" o "Stop hook failed", con código 143 o 144).
+  # Por lo mismo, si igual llega una señal (Claude Code cierra la sesión), sale limpio.
+  trap 'exit 0' TERM INT HUP
   printf '%s\n' "$$" >"$STATE/listen.pid"
   ensure_poller
   while :; do
@@ -498,9 +501,8 @@ cmd_on() {
 
 cmd_off() {
   rm -f "$STATE/on"
-  local lpid owner
-  lpid=$(cat "$STATE/listen.pid" 2>/dev/null)
-  alive "$lpid" && kill "$lpid" 2>/dev/null
+  local owner
+  # El escuchador ve que se apagó y sale solo (sin señales: ver hook_listen).
   rm -f "$STATE/listen.pid"
   owner=$(poll_owner)
   if [ "${owner#* }" = "$PROJECT" ]; then
