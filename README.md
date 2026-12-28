@@ -162,7 +162,7 @@ Para comprobar que quedó todo bien, `/office:doctor`: revisa la instalación y,
 
 Guía completa: [docs/installation.md](docs/installation.md).
 
-**Para actualizar**, `/office:update` te deja un script que con un doble click (`update-office.cmd` en Windows, `update-office.command` en macOS) actualiza la oficina en todos tus proyectos.
+**Para actualizar**: al abrir `claude` la oficina te avisa si hay una versión nueva. `/office:update` te deja un script que con un doble click (`update-office.cmd` en Windows, `update-office.command` en macOS) actualiza la oficina en todos tus proyectos.
 
 ## Qué va en el plugin y qué en tu proyecto
 

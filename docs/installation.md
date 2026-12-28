@@ -217,6 +217,14 @@ Con `/office:telegram` conectás un bot de Telegram: el último mensaje del PM t
 
 ## 6. Actualizar
 
+**Te avisa sola.** Al abrir `claude`, si hay una versión nueva de la oficina o de algún departamento instalado en el proyecto, ves un aviso como este:
+
+```
+dev-office: hay una versión nueva (office 0.69.1 → 0.70.0). Actualizá con /office:update y reiniciá Claude Code.
+```
+
+Lo revisa como mucho una vez por día y en segundo plano, así que no demora la apertura: una versión publicada hoy se avisa a partir de la sesión siguiente. Sin internet no dice nada. El aviso es solo para vos: no lo lee el PM ni gasta tokens. Para apagarlo, `"OFFICE_UPDATE_CHECK": "off"` en el `env` de `.claude/settings.local.json`; para cambiar cada cuánto revisa, `OFFICE_UPDATE_CHECK_HOURS` (en horas, 24 por defecto).
+
 **Con un doble click.** Corré `/office:update` una vez: deja en `.claude/` del proyecto (y, si querés, en el Escritorio) un script para actualizar la oficina:
 
 - **Windows:** doble click en `update-office.cmd`.
